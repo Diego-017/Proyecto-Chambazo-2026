@@ -1,0 +1,26 @@
+{% extends 'core/base.html' %}
+{% block title %}¡Solicitud Enviada! - Chambazo{% endblock %}
+{% block body %}
+<div class="success-page">
+  <div class="success-card">
+    <div class="success-icon">
+      <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 14.5l-4.5-4.5 1.41-1.41L10 13.67l7.09-7.09 1.41 1.41L10 16.5z"/></svg>
+    </div>
+    <h2>¡Solicitud Enviada!</h2>
+    <p>Tu postulación ha sido enviada exitosamente. El empleador revisará tu perfil y te contactará pronto.</p>
+    <div class="trabajo-info-card">
+      <div class="ti-title">
+        <svg viewBox="0 0 24 24"><path d="M20 6h-2.18c.07-.44.18-.88.18-1.36C18 2.52 15.5 1 12 1S6 2.52 6 4.64c0 .48.11.92.18 1.36H4C2.9 6 2 6.9 2 8v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm-8-3c1.96 0 3.22.83 3.22 1.64S13.96 6.28 12 6.28 8.78 5.45 8.78 4.64 10.04 3 12 3zm0 9c-2.21 0-4-1.79-4-4h8c0 2.21-1.79 4-4 4z"/></svg>
+        {{ trabajo.titulo }}
+      </div>
+      <div style="font-size:13px;color:#64748b;">{{ trabajo.contratista.profile.nombre_display }}</div>
+      <div class="ti-date">
+        <svg viewBox="0 0 24 24"><path d="M20 3h-1V1h-2v2H7V1H5v2H4c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 18H4V8h16v13z"/></svg>
+        Aplicaste el {{ solicitud.creado|date:"d/m/Y" }} - {{ solicitud.creado|time:"g:i A" }}
+      </div>
+    </div>
+    <a href="{% url 'mis_solicitudes' %}" class="btn btn-green" style="margin-bottom:10px;">Ver mis solicitudes</a>
+    <a href="{% url 'home' %}" class="btn btn-outline-green">Buscar más trabajos</a>
+  </div>
+</div>
+{% endblock %}

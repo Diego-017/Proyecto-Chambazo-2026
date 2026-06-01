@@ -1,0 +1,66 @@
+{% extends 'core/base.html' %}
+{% block title %}Crear cuenta - Chambazo{% endblock %}
+{% block body %}
+<div class="auth-bg">
+  <div class="auth-card">
+    <div class="auth-logo">
+      <div class="logo-circle"><svg viewBox="0 0 24 24"><path d="M20 6h-2.18c.07-.44.18-.88.18-1.36C18 2.52 15.5 1 12 1S6 2.52 6 4.64c0 .48.11.92.18 1.36H4C2.9 6 2 6.9 2 8v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm-8-3c1.96 0 3.22.83 3.22 1.64S13.96 6.28 12 6.28 8.78 5.45 8.78 4.64 10.04 3 12 3zm0 9c-2.21 0-4-1.79-4-4h8c0 2.21-1.79 4-4 4z"/></svg></div>
+      <h1>Crear cuenta</h1>
+      <p class="auth-subtitle">Únete a Chambazo en minutos</p>
+    </div>
+    <div class="steps">
+      <div class="step-dot active" id="s1"></div>
+      <div class="step-dot" id="s2"></div>
+      <div class="step-dot" id="s3"></div>
+    </div>
+    <h3 style="font-size:16px;font-weight:700;margin-bottom:16px;">¿Cómo usarás Chambazo?</h3>
+    <form method="post">
+      {% csrf_token %}
+      <div class="role-option" id="opt-trabajador" onclick="selectRol('trabajador')">
+        <div class="role-option-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/></svg>
+        </div>
+        <div>
+          <div class="role-option-title">Busco trabajo</div>
+          <div class="role-option-desc">Encontrar oportunidades laborales</div>
+        </div>
+        <svg class="role-option-check" viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 14.5l-4.5-4.5 1.41-1.41L10 13.67l7.09-7.09 1.41 1.41L10 16.5z"/></svg>
+      </div>
+      <div class="role-option" id="opt-contratista" onclick="selectRol('contratista')">
+        <div class="role-option-icon">
+          <svg viewBox="0 0 24 24"><path d="M14 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/></svg>
+        </div>
+        <div>
+          <div class="role-option-title">Necesito contratar</div>
+          <div class="role-option-desc">Publicar trabajos y encontrar profesionales</div>
+        </div>
+        <svg class="role-option-check" viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 14.5l-4.5-4.5 1.41-1.41L10 13.67l7.09-7.09 1.41 1.41L10 16.5z"/></svg>
+      </div>
+      <input type="hidden" name="rol" id="rolField" value="">
+      <button type="submit" class="btn btn-green" id="continuar-btn" style="opacity:.5;cursor:not-allowed;" disabled>Continuar</button>
+    </form>
+    <p style="text-align:center;margin-top:16px;font-size:13px;color:#64748b;">¿Ya tienes cuenta? <a href="{% url 'login' %}" style="color:var(--green);">Iniciar sesión</a></p>
+  </div>
+</div>
+<script>
+let selectedRol = '';
+function selectRol(rol) {
+  selectedRol = rol;
+  document.getElementById('rolField').value = rol;
+  document.querySelectorAll('.role-option').forEach(el => {
+    el.classList.remove('selected', 'selected-yellow');
+  });
+  if (rol === 'trabajador') {
+    document.getElementById('opt-trabajador').classList.add('selected');
+    document.getElementById('s1').className = 'step-dot active';
+  } else {
+    document.getElementById('opt-contratista').classList.add('selected-yellow');
+    document.getElementById('s1').className = 'step-dot active-yellow';
+  }
+  const btn = document.getElementById('continuar-btn');
+  btn.style.opacity = '1'; btn.style.cursor = 'pointer'; btn.disabled = false;
+  if (rol === 'contratista') btn.className = 'btn btn-yellow';
+  else btn.className = 'btn btn-green';
+}
+</script>
+{% endblock %}

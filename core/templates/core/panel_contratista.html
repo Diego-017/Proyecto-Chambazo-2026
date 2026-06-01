@@ -1,0 +1,56 @@
+{% extends 'core/base.html' %}
+{% block title %}Panel Contratista - Chambazo{% endblock %}
+{% block body %}
+<nav class="navbar">
+  <div class="navbar-brand">
+    <div class="navbar-logo" style="background:var(--yellow);"><svg viewBox="0 0 24 24" fill="white"><path d="M14 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V8l-6-6z"/></svg></div>
+    <div class="navbar-panel-title">
+      <span class="panel-label">Panel Contratista</span>
+      <span class="panel-sub">Gestiona tus publicaciones</span>
+    </div>
+  </div>
+  <div class="navbar-actions">
+    <button class="notif-btn">
+      <svg viewBox="0 0 24 24"><path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.9 2 2 2zm6-6v-5c0-3.07-1.64-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.63 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z"/></svg>
+      {% if notificaciones > 0 %}<span class="notif-badge">{{ notificaciones }}</span>{% endif %}
+    </button>
+    <a href="{% url 'perfil_contratista' %}" class="avatar-btn"><svg viewBox="0 0 24 24"><path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/></svg></a>
+  </div>
+</nav>
+<div class="page-content">
+  <div class="stats-grid stats-grid-yellow">
+    <div class="stat-item stat-item-yellow"><div class="stat-value">{{ stats.activas }}</div><div class="stat-label">Activas</div></div>
+    <div class="stat-item stat-item-yellow"><div class="stat-value">{{ stats.candidatos }}</div><div class="stat-label">Candidatos</div></div>
+    <div class="stat-item stat-item-yellow"><div class="stat-value">{{ stats.reputacion|floatformat:1 }}★</div><div class="stat-label">Reputación</div></div>
+  </div>
+
+  <a href="{% url 'publicar_trabajo' %}" class="btn btn-yellow" style="margin-bottom:20px;">+ Publicar nuevo trabajo</a>
+
+  <h3 style="font-size:16px;font-weight:700;margin-bottom:12px;">Mis publicaciones</h3>
+
+  {% for trabajo in trabajos %}
+  <div class="pub-card">
+    <div class="pub-header">
+      <span class="pub-title">{{ trabajo.titulo }}</span>
+      <span class="status-badge {% if trabajo.activo %}status-aceptado{% else %}status-rechazado{% endif %}">{% if trabajo.activo %}Activa{% else %}Inactiva{% endif %}</span>
+    </div>
+    <div class="pub-date">{{ trabajo.tiempo_relativo }}</div>
+    <div class="pub-meta">
+      <span class="candidatos-count">
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="#64748b"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg>
+        {{ trabajo.candidatos_count }} candidatos
+      </span>
+      <span class="pub-price">${{ trabajo.presupuesto }}</span>
+    </div>
+    <div class="pub-actions">
+      <a href="{% url 'candidatos' trabajo.pk %}" class="btn-candidatos">Ver candidatos ({{ trabajo.candidatos_count }})</a>
+      <a href="{% url 'editar_trabajo' trabajo.pk %}" class="btn-editar">Editar</a>
+    </div>
+  </div>
+  {% empty %}
+  <div style="text-align:center;padding:40px;color:#64748b;">
+    <p>Aún no has publicado trabajos.</p>
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}

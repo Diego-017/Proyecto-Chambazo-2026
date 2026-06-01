@@ -1,0 +1,60 @@
+{% extends 'core/base.html' %}
+{% block title %}Crear cuenta - Paso final{% endblock %}
+{% block body %}
+<div class="auth-bg">
+  <div class="auth-card" style="max-width:480px;">
+    <div class="auth-logo">
+      <div class="logo-circle"><svg viewBox="0 0 24 24"><path d="M20 6h-2.18c.07-.44.18-.88.18-1.36C18 2.52 15.5 1 12 1S6 2.52 6 4.64c0 .48.11.92.18 1.36H4C2.9 6 2 6.9 2 8v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm-8-3c1.96 0 3.22.83 3.22 1.64S13.96 6.28 12 6.28 8.78 5.45 8.78 4.64 10.04 3 12 3zm0 9c-2.21 0-4-1.79-4-4h8c0 2.21-1.79 4-4 4z"/></svg></div>
+      <h1>Crear cuenta</h1>
+      <p class="auth-subtitle">Únete a Chambazo en minutos</p>
+    </div>
+    <div class="steps">
+      <div class="step-dot {% if rol == 'trabajador' %}active{% else %}active-yellow{% endif %}"></div>
+      <div class="step-dot {% if rol == 'trabajador' %}active{% else %}active-yellow{% endif %}"></div>
+      <div class="step-dot {% if rol == 'trabajador' %}active{% else %}active-yellow{% endif %}"></div>
+    </div>
+    <form method="post" id="step3form">
+      {% csrf_token %}
+      {% if rol == 'trabajador' %}
+      <h3 style="font-size:15px;font-weight:700;margin-bottom:6px;">¿Qué sabes hacer?</h3>
+      <p style="font-size:12px;color:#64748b;margin-bottom:14px;">Selecciona tus habilidades para que te encuentren más fácilmente</p>
+      <div class="skills-grid" id="skillsGrid">
+        {% for val, label in skills %}
+        <label class="skill-chip" id="chip-{{ val }}">
+          <input type="checkbox" name="habilidades" value="{{ val }}" onchange="updateChip('{{ val }}')"> {{ label }}
+        </label>
+        {% endfor %}
+      </div>
+      <p style="font-size:12px;color:#64748b;margin-bottom:14px;" id="skillCount">0 habilidades seleccionadas</p>
+      {% else %}
+      <h3 style="font-size:15px;font-weight:700;margin-bottom:12px;">Sobre tu empresa</h3>
+      <div class="form-group">
+        <label class="form-label">Descripción de tu empresa</label>
+        <textarea name="descripcion" class="form-input" rows="5" placeholder="Cuéntanos sobre tu empresa, qué tipo de trabajos sueles necesitar, etc."></textarea>
+      </div>
+      {% endif %}
+      <div class="terms-box">
+        <input type="checkbox" name="terminos" id="terminos" required>
+        <label for="terminos">Acepto los <a href="#">Términos y Condiciones</a> y la <a href="#">Política de Privacidad</a> de Chambazo</label>
+      </div>
+      {% if form.non_field_errors %}<div class="alert alert-error">{{ form.non_field_errors.0 }}</div>{% endif %}
+      {% for field in form %}{% if field.errors %}<div class="form-error">{{ field.errors.0 }}</div>{% endif %}{% endfor %}
+      <div class="btn-row">
+        <a href="{% url 'registro_step2' %}" class="btn btn-outline">Atrás</a>
+        <button type="submit" class="btn {% if rol == 'trabajador' %}btn-green{% else %}btn-yellow{% endif %}">Crear cuenta</button>
+      </div>
+    </form>
+    <p style="text-align:center;margin-top:16px;font-size:13px;color:#64748b;">¿Ya tienes cuenta? <a href="{% url 'login' %}" style="color:var(--green);">Iniciar sesión</a></p>
+  </div>
+</div>
+<script>
+function updateChip(val) {
+  const inp = document.querySelector(`input[value="${val}"]`);
+  const chip = document.getElementById('chip-' + val);
+  chip.classList.toggle('selected', inp.checked);
+  const count = document.querySelectorAll('#skillsGrid input:checked').length;
+  const el = document.getElementById('skillCount');
+  if (el) el.textContent = count + ' habilidades seleccionadas';
+}
+</script>
+{% endblock %}

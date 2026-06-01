@@ -1,0 +1,38 @@
+{% extends 'core/base.html' %}
+{% block title %}Trabajos Urgentes - Chambazo{% endblock %}
+{% block body %}
+<nav class="navbar">
+  <a href="{% url 'home' %}" style="color:var(--green);font-size:15px;text-decoration:none;">← Volver</a>
+</nav>
+<div class="page-content">
+  <div class="urgente-banner">
+    <h2><svg viewBox="0 0 24 24" width="24" height="24" fill="var(--red)" style="display:inline;"><path d="M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z"/></svg> Trabajos Urgentes</h2>
+    <p>{{ trabajos.count }} trabajos urgentes disponibles cerca de ti. ¡Responde rápido para ganar más!</p>
+  </div>
+  {% for trabajo in trabajos %}
+  <div class="job-card job-card-urgente">
+    <div class="job-card-header">
+      <a href="{% url 'trabajo_detalle' trabajo.pk %}" class="job-title">{{ trabajo.titulo }} <span class="badge-urgente">URGENTE</span></a>
+    </div>
+    <div class="job-contractor">{{ trabajo.contratista.profile.nombre_display }}</div>
+    <div class="job-meta">
+      <span>📍 2 km</span>
+      <span>⭐ 4.8</span>
+      <span style="color:var(--red);">⏰ {{ trabajo.tiempo_relativo }}</span>
+    </div>
+    <p style="font-size:13px;color:#64748b;margin-bottom:10px;">{{ trabajo.descripcion|truncatewords:20 }}</p>
+    <div class="job-skills">
+      {% for skill in trabajo.habilidades_req %}
+      <span class="skill-tag">{{ skill|capfirst }}</span>
+      {% endfor %}
+    </div>
+    <div class="job-footer">
+      <span class="job-price">${{ trabajo.presupuesto }}</span>
+      <a href="{% url 'aplicar_trabajo' trabajo.pk %}" class="btn-ver" style="background:var(--red);">Aplicar ahora</a>
+    </div>
+  </div>
+  {% empty %}
+  <div style="text-align:center;padding:40px;color:var(--gray-600);">No hay trabajos urgentes en este momento.</div>
+  {% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,63 @@
+{% extends 'core/base.html' %}
+{% block title %}Candidatos - {{ trabajo.titulo }}{% endblock %}
+{% block body %}
+<nav class="navbar">
+  <a href="{% url 'panel_contratista' %}" style="color:var(--yellow);font-size:15px;text-decoration:none;">← Volver</a>
+  <span style="font-weight:700;">Candidatos</span>
+  <span style="font-size:13px;color:#64748b;">{{ solicitudes.count }} solicitudes</span>
+</nav>
+<div class="page-content">
+  <div style="background:white;border-radius:var(--radius);padding:14px;margin-bottom:16px;box-shadow:var(--shadow);">
+    <div style="font-size:15px;font-weight:700;">{{ trabajo.titulo }}</div>
+    <div style="font-size:13px;color:#64748b;">${{ trabajo.presupuesto }} · {{ trabajo.get_categoria_display }}</div>
+  </div>
+
+  {% for solicitud in solicitudes %}
+  <div class="candidate-card">
+    <div class="candidate-header">
+      <div class="candidate-avatar">
+        <svg viewBox="0 0 24 24"><path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/></svg>
+      </div>
+      <div class="candidate-info" style="flex:1;">
+        <h3>{{ solicitud.trabajador.get_full_name }}</h3>
+        <div class="cand-applied">Aplicó a: {{ trabajo.titulo }}</div>
+        <div class="cand-meta">
+          <span>⭐ {{ solicitud.trabajador.profile.calificacion|default:"4.8" }}</span>
+          <span>· {{ solicitud.trabajador.profile.total_trabajos }} trabajos</span>
+          <span>· 📍 {{ solicitud.trabajador.profile.ubicacion }}</span>
+        </div>
+      </div>
+      {% if solicitud.estado == 'contratado' %}
+      <span class="status-badge status-contratado">Contratado</span>
+      {% endif %}
+    </div>
+    <div class="job-skills">
+      {% for h in solicitud.trabajador.profile.habilidades %}
+      <span class="skill-tag">{{ h|capfirst }}</span>
+      {% endfor %}
+    </div>
+    <div class="candidate-actions">
+      <a href="{% url 'perfil_trabajador' %}" class="btn-ver-perfil">Ver perfil completo</a>
+      {% if solicitud.estado != 'contratado' %}
+      <a href="{% url 'contratar' solicitud.pk %}" class="btn-contratar">
+        <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 14.5l-4.5-4.5 1.41-1.41L10 13.67l7.09-7.09 1.41 1.41L10 16.5z"/></svg>
+        Contratar
+      </a>
+      {% else %}
+      <a href="tel:+503" class="btn-contratar" style="background:var(--green-dark);">
+        <svg viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/></svg>
+        Contactar
+      </a>
+      {% endif %}
+      <a href="tel:+503" class="btn-call">
+        <svg viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+      </a>
+    </div>
+  </div>
+  {% empty %}
+  <div style="text-align:center;padding:48px;color:#64748b;">
+    <p>Aún no hay candidatos para este trabajo.</p>
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}

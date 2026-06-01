@@ -1,0 +1,81 @@
+{% extends 'core/base.html' %}
+{% block title %}{{ trabajo.titulo }} - Chambazo{% endblock %}
+{% block body %}
+<nav class="navbar">
+  <a href="{% url 'home' %}" class="back-link" style="text-decoration:none;color:var(--green);font-size:15px;">← Volver</a>
+</nav>
+<div class="page-content" style="padding-top:16px;">
+  <div class="detail-card">
+    <div class="job-card-header">
+      <h1 class="detail-title">{{ trabajo.titulo }}</h1>
+      {% if trabajo.es_urgente %}<span class="badge-urgente">URGENTE</span>{% endif %}
+    </div>
+    <div class="detail-contractor">{{ trabajo.contratista.profile.nombre_display }}</div>
+    <div class="detail-meta">
+      <span><svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg> {{ trabajo.ubicacion }}, 2 km</span>
+      <span>⭐ 4.9 / 5.0</span>
+    </div>
+    <div class="info-section">
+      <div class="section-subtitle">Descripción</div>
+      <p style="font-size:14px;color:#64748b;">{{ trabajo.descripcion }}</p>
+    </div>
+    <div class="divider-line"></div>
+    <div class="info-section">
+      <div class="section-subtitle">Habilidades requeridas</div>
+      <div class="job-skills">
+        {% for skill in trabajo.habilidades_req %}
+        <span class="skill-tag">{{ skill|capfirst }}</span>
+        {% endfor %}
+        {% if not trabajo.habilidades_req %}
+        <span class="skill-tag">{{ trabajo.get_categoria_display }}</span>
+        {% endif %}
+      </div>
+    </div>
+    <div class="divider-line"></div>
+    <div class="info-section">
+      <div class="section-subtitle">
+        <svg viewBox="0 0 24 24" width="16" height="16" style="vertical-align:middle;fill:var(--green);margin-right:4px;"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/></svg>
+        Ubicación del trabajo
+      </div>
+      <div class="map-placeholder">
+        <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+        <span style="font-size:13px;font-weight:600;">Mapa interactivo</span>
+        <span style="font-size:12px;opacity:.8;">{{ trabajo.ubicacion }}</span>
+      </div>
+      <p style="font-size:13px;color:#64748b;display:flex;align-items:center;gap:4px;">
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="#94a3b8"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/></svg>
+        A 2 km de tu ubicación
+      </p>
+    </div>
+    <div class="divider-line"></div>
+    <div class="price-section">
+      <div>
+        <div style="font-size:12px;color:#64748b;">Pago estimado</div>
+        <div class="price-big">${{ trabajo.presupuesto }}</div>
+      </div>
+      <div style="font-size:13px;color:#64748b;">{{ trabajo.tiempo_relativo }}</div>
+    </div>
+  </div>
+
+  <div class="apply-card">
+    <h3>Aplicación rápida</h3>
+    {% if ya_aplico %}
+    <p>Ya aplicaste a este trabajo. Revisa el estado en Mis Solicitudes.</p>
+    <a href="{% url 'mis_solicitudes' %}" class="btn btn-outline-green">Ver mis solicitudes</a>
+    {% else %}
+    <p>Tu perfil ya está completo. Solo presiona el botón para aplicar.</p>
+    <a href="{% url 'aplicar_trabajo' trabajo.pk %}" class="btn btn-green">Postularme ahora</a>
+    {% endif %}
+    <div class="contact-buttons">
+      <a href="tel:+503" class="btn btn-outline-green">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+        Llamar
+      </a>
+      <a href="https://wa.me/503" class="btn btn-outline-green">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        WhatsApp
+      </a>
+    </div>
+  </div>
+</div>
+{% endblock %}

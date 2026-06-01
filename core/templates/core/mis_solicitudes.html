@@ -1,0 +1,74 @@
+{% extends 'core/base.html' %}
+{% block title %}Mis Solicitudes - Chambazo{% endblock %}
+{% block body %}
+<nav class="navbar">
+  <a href="{% url 'home' %}" class="navbar-brand">
+    <div class="navbar-logo"><svg viewBox="0 0 24 24" fill="white"><path d="M20 6h-2.18c.07-.44.18-.88.18-1.36C18 2.52 15.5 1 12 1S6 2.52 6 4.64c0 .48.11.92.18 1.36H4C2.9 6 2 6.9 2 8v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm-8-3c1.96 0 3.22.83 3.22 1.64S13.96 6.28 12 6.28 8.78 5.45 8.78 4.64 10.04 3 12 3zm0 9c-2.21 0-4-1.79-4-4h8c0 2.21-1.79 4-4 4z"/></svg></div>
+    <span class="navbar-title">Chambazo</span>
+  </a>
+</nav>
+<div class="page-header">
+  <h1>Mis Solicitudes</h1>
+  <p>Seguimiento en tiempo real</p>
+</div>
+<div class="page-content" style="padding-top:0;">
+  {% for solicitud in solicitudes %}
+  <div class="solicitud-card">
+    <div class="solicitud-header">
+      <div>
+        <div style="font-weight:700;font-size:15px;">{{ solicitud.trabajo.titulo }}</div>
+        <div style="font-size:12px;color:#64748b;">{{ solicitud.trabajo.contratista.profile.nombre_display }}</div>
+      </div>
+      <span class="status-badge status-{{ solicitud.estado }}">
+        {% if solicitud.estado == 'pendiente' %}Pendiente
+        {% elif solicitud.estado == 'en_revision' %}En revisión
+        {% elif solicitud.estado == 'aceptado' %}Aceptado
+        {% elif solicitud.estado == 'contratado' %}Aceptado
+        {% else %}Rechazado{% endif %}
+      </span>
+    </div>
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="timeline-icon done">
+          <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 14.5l-4.5-4.5 1.41-1.41L10 13.67l7.09-7.09 1.41 1.41L10 16.5z"/></svg>
+        </div>
+        <div class="timeline-content">
+          <div class="timeline-title">Solicitud recibida</div>
+          <div class="timeline-date">{{ solicitud.creado|date:"d/m/Y" }} - {{ solicitud.creado|time:"g:i A" }}</div>
+          <div class="timeline-desc">Tu solicitud ha sido enviada exitosamente</div>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-icon {% if solicitud.estado != 'pendiente' %}processing{% endif %}">
+          <svg viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67V7z"/></svg>
+        </div>
+        <div class="timeline-content">
+          <div class="timeline-title">En revisión técnica</div>
+          <div class="timeline-desc">El empleador está revisando tu perfil</div>
+          {% if solicitud.estado != 'pendiente' %}<div class="processing-label">⟳ Procesando</div>{% endif %}
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-icon {% if solicitud.estado == 'contratado' or solicitud.estado == 'aceptado' %}done{% endif %}">
+          <svg viewBox="0 0 24 24"><path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12z"/></svg>
+        </div>
+        <div class="timeline-content">
+          <div class="timeline-title">Decisión final</div>
+          <div class="timeline-desc">{% if solicitud.estado == 'contratado' or solicitud.estado == 'aceptado' %}¡Felicitaciones! Fuiste aceptado{% else %}En espera{% endif %}</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  {% empty %}
+  <div style="text-align:center;padding:48px;color:#64748b;">
+    <p>Aún no has aplicado a ningún trabajo.</p>
+    <a href="{% url 'home' %}" class="btn btn-green" style="margin-top:16px;max-width:200px;">Buscar trabajos</a>
+  </div>
+  {% endfor %}
+</div>
+<nav class="bottom-nav">
+  <a href="{% url 'home' %}"><svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>Buscar</a>
+  <a href="{% url 'mis_solicitudes' %}" class="active"><svg viewBox="0 0 24 24"><path d="M20 6h-2.18c.07-.44.18-.88.18-1.36C18 2.52 15.5 1 12 1S6 2.52 6 4.64c0 .48.11.92.18 1.36H4C2.9 6 2 6.9 2 8v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm-8-3c1.96 0 3.22.83 3.22 1.64S13.96 6.28 12 6.28 8.78 5.45 8.78 4.64 10.04 3 12 3zm0 9c-2.21 0-4-1.79-4-4h8c0 2.21-1.79 4-4 4z"/></svg>Solicitudes</a>
+  <a href="{% url 'perfil_trabajador' %}"><svg viewBox="0 0 24 24"><path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/></svg>Perfil</a>
+</nav>
+{% endblock %}

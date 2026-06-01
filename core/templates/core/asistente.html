@@ -1,0 +1,78 @@
+{% extends 'core/base.html' %}
+{% block title %}Asistente Chambazo{% endblock %}
+{% block body %}
+<div class="chat-page">
+  <div class="chat-header">
+    <a href="{% url 'home' %}" class="chat-back">← Volver</a>
+    <div class="chat-avatar">
+      <svg viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/></svg>
+    </div>
+    <div class="chat-info">
+      <h3>Asistente Chambazo</h3>
+      <span class="online">● En línea</span>
+    </div>
+  </div>
+
+  <div class="chat-messages" id="chatMessages">
+    <div class="msg msg-bot">
+      <div class="msg-bubble">¡Hola! 👋 Soy el asistente de Chambazo. ¿En qué puedo ayudarte hoy?</div>
+    </div>
+    <div class="msg msg-bot">
+      <div class="msg-bubble">¿Estás buscando trabajo o necesitas contratar a alguien?</div>
+      <div class="quick-replies">
+        <button class="quick-reply" onclick="sendQuick('Busco trabajo')">Busco trabajo</button>
+        <button class="quick-reply" onclick="sendQuick('Quiero contratar')">Quiero contratar</button>
+        <button class="quick-reply" onclick="sendQuick('Tengo un problema')">Tengo un problema</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="chat-input-area">
+    <input type="text" class="chat-input" id="chatInput" placeholder="Escribe tu mensaje..." onkeydown="if(event.key==='Enter')sendMessage()">
+    <button class="chat-send" onclick="sendMessage()">
+      <svg viewBox="0 0 24 24"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
+    </button>
+  </div>
+</div>
+
+<script>
+const responses = {
+  'busco trabajo': 'Genial! Para buscar trabajo puedes explorar las oportunidades en la pantalla principal. ¿En qué área te especializas?',
+  'quiero contratar': 'Perfecto! Como contratista puedes publicar tus necesidades y encontrar trabajadores calificados cerca de ti. ¿Qué tipo de trabajo necesitas?',
+  'tengo un problema': 'Lamento escuchar eso. ¿Puedes describir cuál es el problema para ayudarte mejor?',
+  'electricidad': 'Hay varios electricistas disponibles en tu zona con calificaciones excelentes. ¿Cuándo necesitas el servicio?',
+  'plomeria': 'Tenemos plomeros verificados cerca de ti. ¿Es una emergencia o puedes esperar?',
+  'default': 'Entendido. Déjame ayudarte con eso. ¿Hay algo más específico que necesites?'
+};
+
+function sendQuick(text) {
+  addMessage(text, 'user');
+  setTimeout(() => {
+    const key = text.toLowerCase();
+    const resp = responses[key] || responses['default'];
+    addMessage(resp, 'bot');
+  }, 600);
+}
+
+function sendMessage() {
+  const inp = document.getElementById('chatInput');
+  const text = inp.value.trim();
+  if (!text) return;
+  addMessage(text, 'user');
+  inp.value = '';
+  setTimeout(() => {
+    const key = Object.keys(responses).find(k => text.toLowerCase().includes(k));
+    addMessage(responses[key] || responses['default'], 'bot');
+  }, 700);
+}
+
+function addMessage(text, type) {
+  const chat = document.getElementById('chatMessages');
+  const div = document.createElement('div');
+  div.className = `msg msg-${type}`;
+  div.innerHTML = `<div class="msg-bubble">${text}</div>`;
+  chat.appendChild(div);
+  chat.scrollTop = chat.scrollHeight;
+}
+</script>
+{% endblock %}

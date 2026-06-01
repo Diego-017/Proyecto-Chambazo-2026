@@ -1,0 +1,76 @@
+{% extends 'core/base.html' %}
+{% block title %}Mi Perfil - Chambazo{% endblock %}
+{% block body %}
+<nav class="navbar">
+  <span style="font-size:16px;font-weight:700;">Mi Perfil</span>
+  <div class="navbar-logo" style="width:36px;height:36px;"><svg viewBox="0 0 24 24" fill="white"><path d="M20 6h-2.18c.07-.44.18-.88.18-1.36C18 2.52 15.5 1 12 1S6 2.52 6 4.64c0 .48.11.92.18 1.36H4C2.9 6 2 6.9 2 8v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2z"/></svg></div>
+</nav>
+<div class="page-content">
+  <div class="profile-card">
+    <div class="profile-header">
+      <div class="avatar-large"><svg viewBox="0 0 24 24"><path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/></svg></div>
+      <div class="profile-info">
+        <h2>{{ profile.user.get_full_name }}</h2>
+        <div class="profile-role">{{ profile.ubicacion }}</div>
+        <div class="profile-rating">⭐ {{ profile.calificacion }} ({{ profile.total_trabajos }} trabajos)</div>
+      </div>
+      {% if profile.verificado %}
+      <div class="verified-badge"><svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-2 16l-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z"/></svg> Verificado</div>
+      {% endif %}
+    </div>
+    <div class="divider-line"></div>
+    <div class="section-subtitle" style="margin-bottom:8px;">Habilidades</div>
+    <div class="job-skills">
+      {% for h in profile.habilidades %}
+      <span class="skill-tag">{{ h|capfirst }}</span>
+      {% endfor %}
+    </div>
+    {% if profile.descripcion %}
+    <div class="divider-line"></div>
+    <div class="section-subtitle">Descripción</div>
+    <p style="font-size:13px;color:#64748b;">{{ profile.descripcion }}</p>
+    {% endif %}
+  </div>
+
+  {% if galeria %}
+  <div class="profile-card">
+    <div class="section-header">
+      <span class="section-subtitle">Galería de trabajos</span>
+      <span class="section-count">{{ galeria.count }} proyectos</span>
+    </div>
+    <div class="gallery-grid">
+      {% for item in galeria %}
+      <div class="gallery-item">
+        {% if item.imagen %}<img src="{{ item.imagen.url }}" alt="{{ item.titulo }}">{% endif %}
+        <div class="gallery-caption">{{ item.titulo }}<br><small>{{ item.categoria }}</small></div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+  {% endif %}
+
+  <div class="profile-card">
+    <div class="section-header">
+      <span class="section-subtitle">Reseñas recientes</span>
+      <a href="#" style="color:var(--green);font-size:13px;">👍 Calificar</a>
+    </div>
+    {% for resena in resenas %}
+    <div class="resena-item">
+      <div class="resena-author">{{ resena.autor.get_full_name }}</div>
+      <div class="resena-date">{{ resena.creado|date:"d/m/Y" }}</div>
+      <div class="resena-stars">{% for i in "12345" %}{% if forloop.counter <= resena.calificacion %}⭐{% endif %}{% endfor %}</div>
+      <div class="resena-text">{{ resena.comentario }}</div>
+    </div>
+    {% empty %}
+    <p style="font-size:13px;color:#64748b;">Aún no tienes reseñas.</p>
+    {% endfor %}
+  </div>
+
+  <a href="{% url 'logout' %}" class="btn btn-red-outline" style="margin-top:8px;">Cerrar sesión</a>
+</div>
+<nav class="bottom-nav">
+  <a href="{% url 'home' %}"><svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>Buscar</a>
+  <a href="{% url 'mis_solicitudes' %}"><svg viewBox="0 0 24 24"><path d="M20 6h-2.18c.07-.44.18-.88.18-1.36C18 2.52 15.5 1 12 1S6 2.52 6 4.64c0 .48.11.92.18 1.36H4C2.9 6 2 6.9 2 8v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2z"/></svg>Solicitudes</a>
+  <a href="{% url 'perfil_trabajador' %}" class="active"><svg viewBox="0 0 24 24"><path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/></svg>Perfil</a>
+</nav>
+{% endblock %}

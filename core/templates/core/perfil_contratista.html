@@ -1,0 +1,49 @@
+{% extends 'core/base.html' %}
+{% block title %}Mi Perfil - Chambazo{% endblock %}
+{% block body %}
+<nav class="navbar">
+  <span style="font-size:16px;font-weight:700;">Mi Perfil</span>
+  <a href="{% url 'panel_contratista' %}" style="color:var(--yellow);font-size:13px;text-decoration:none;">← Panel</a>
+</nav>
+<div class="page-content">
+  <div class="profile-card">
+    <div class="profile-header">
+      <div class="avatar-large avatar-yellow">
+        <svg viewBox="0 0 24 24"><path d="M14 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/></svg>
+      </div>
+      <div class="profile-info">
+        <h2>{{ profile.empresa|default:profile.user.get_full_name }}</h2>
+        <div class="profile-role">{{ profile.empresa }}</div>
+        <div class="profile-rating" style="color:var(--yellow);">⭐ {{ profile.calificacion|default:"4.9" }} ({{ profile.total_trabajos }} calificaciones)</div>
+      </div>
+    </div>
+    <div class="divider-line"></div>
+    <h3 style="font-size:14px;font-weight:700;margin-bottom:12px;">Información</h3>
+    <div class="info-section">
+      <div class="info-label">Email</div>
+      <div class="info-value">{{ profile.user.email }}</div>
+    </div>
+    <div class="info-section" style="margin-top:10px;">
+      <div class="info-label">Teléfono</div>
+      <div class="info-value">{{ profile.telefono }}</div>
+    </div>
+    <div class="info-section" style="margin-top:10px;">
+      <div class="info-label">Ubicación</div>
+      <div class="info-value">{{ profile.ubicacion }}</div>
+    </div>
+    <div class="divider-line"></div>
+    <h3 style="font-size:14px;font-weight:700;margin-bottom:12px;">Estadísticas</h3>
+    <div class="profile-stats-2">
+      <div class="profile-stat-box">
+        <div class="profile-stat-num">{{ trabajos_count }}</div>
+        <div class="profile-stat-label">Trabajos publicados</div>
+      </div>
+      <div class="profile-stat-box">
+        <div class="profile-stat-num">{{ completados }}</div>
+        <div class="profile-stat-label">Completados</div>
+      </div>
+    </div>
+  </div>
+  <a href="{% url 'logout' %}" class="btn btn-red-outline" style="margin-top:8px;">Cerrar sesión</a>
+</div>
+{% endblock %}

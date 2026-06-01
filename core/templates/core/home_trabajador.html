@@ -1,0 +1,110 @@
+{% extends 'core/base.html' %}
+{% block title %}Chambazo - Oportunidades{% endblock %}
+{% block body %}
+<nav class="navbar">
+  <a href="{% url 'home' %}" class="navbar-brand">
+    <div class="navbar-logo"><svg viewBox="0 0 24 24" fill="white"><path d="M20 6h-2.18c.07-.44.18-.88.18-1.36C18 2.52 15.5 1 12 1S6 2.52 6 4.64c0 .48.11.92.18 1.36H4C2.9 6 2 6.9 2 8v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm-8-3c1.96 0 3.22.83 3.22 1.64S13.96 6.28 12 6.28 8.78 5.45 8.78 4.64 10.04 3 12 3zm0 9c-2.21 0-4-1.79-4-4h8c0 2.21-1.79 4-4 4z"/></svg></div>
+    <span class="navbar-title">Chambazo</span>
+  </a>
+  <div class="navbar-actions">
+    <button class="notif-btn">
+      <svg viewBox="0 0 24 24"><path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.9 2 2 2zm6-6v-5c0-3.07-1.64-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.63 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z"/></svg>
+      {% if notificaciones > 0 %}<span class="notif-badge">{{ notificaciones }}</span>{% endif %}
+    </button>
+    <a href="{% url 'perfil_trabajador' %}" class="avatar-btn">
+      <svg viewBox="0 0 24 24"><path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/></svg>
+    </a>
+  </div>
+</nav>
+
+<div class="page-content">
+  <div class="banner-assistant">
+    <div>
+      <svg viewBox="0 0 24 24" width="32" height="32" fill="white"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/></svg>
+    </div>
+    <div class="banner-text">
+      <div class="banner-title">¿Necesitas ayuda para empezar?</div>
+      <div class="banner-sub">Nuestro asistente te guiará paso a paso</div>
+    </div>
+    <a href="{% url 'asistente' %}" class="btn-hablar">Hablar ahora</a>
+  </div>
+
+  <a href="{% url 'trabajos_urgentes' %}" class="banner-urgente">
+    <svg viewBox="0 0 24 24"><path d="M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z"/></svg>
+    ¡URGENTE! Necesito ayuda ahora
+  </a>
+
+  <div class="search-section">
+    <div class="search-title">¿Qué sabes hacer?</div>
+    <form method="get">
+      <div class="search-box">
+        <svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
+        <input type="text" name="q" value="{{ q }}" placeholder="Buscar trabajos...">
+      </div>
+      <div class="category-chips">
+        <a href="?" class="cat-chip {% if not categoria_sel %}active{% endif %}">Todos</a>
+        {% for val, label in skills %}
+        <a href="?categoria={{ val }}" class="cat-chip {% if categoria_sel == val %}active{% endif %}">{{ label }}</a>
+        {% endfor %}
+      </div>
+    </form>
+  </div>
+
+  <div class="stats-grid">
+    <div class="stat-item"><div class="stat-value">{{ stats.trabajos_hoy }}</div><div class="stat-label">Trabajos hoy</div></div>
+    <div class="stat-item"><div class="stat-value" style="color:var(--green)">{{ stats.total_trabajadores }}+</div><div class="stat-label">Trabajadores</div></div>
+    <div class="stat-item"><div class="stat-value" style="color:var(--yellow)">{{ stats.calificacion_promedio|floatformat:1 }}★</div><div class="stat-label">Calificación</div></div>
+  </div>
+
+  <div class="section-header">
+    <span class="section-title">Oportunidades cercanas</span>
+    <span class="section-count">{{ trabajos.count }} disponibles</span>
+  </div>
+
+  {% for trabajo in trabajos %}
+  <div class="job-card">
+    <div class="job-card-header">
+      <a href="{% url 'trabajo_detalle' trabajo.pk %}" class="job-title">{{ trabajo.titulo }}</a>
+      {% if trabajo.es_urgente %}<span class="badge-urgente">Urgente</span>{% endif %}
+    </div>
+    <div class="job-contractor">{{ trabajo.contratista.profile.nombre_display }}</div>
+    <div class="job-meta">
+      <span><svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg> {{ trabajo.ubicacion }}</span>
+      <span>⭐ 4.8</span>
+      <span><svg viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67V7z"/></svg> {{ trabajo.tiempo_relativo }}</span>
+    </div>
+    <div class="job-skills">
+      {% for skill in trabajo.habilidades_req %}
+      <span class="skill-tag">{{ skill|capfirst }}</span>
+      {% endfor %}
+      {% if not trabajo.habilidades_req %}
+      <span class="skill-tag">{{ trabajo.get_categoria_display }}</span>
+      {% endif %}
+    </div>
+    <div class="job-footer">
+      <span class="job-price">${{ trabajo.presupuesto }}</span>
+      <a href="{% url 'trabajo_detalle' trabajo.pk %}" class="btn-ver">Ver detalles</a>
+    </div>
+  </div>
+  {% empty %}
+  <div style="text-align:center;padding:40px;color:var(--gray-600);">
+    <p>No se encontraron trabajos.</p>
+  </div>
+  {% endfor %}
+</div>
+
+<nav class="bottom-nav">
+  <a href="{% url 'home' %}" class="active">
+    <svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
+    Buscar
+  </a>
+  <a href="{% url 'mis_solicitudes' %}">
+    <svg viewBox="0 0 24 24"><path d="M20 6h-2.18c.07-.44.18-.88.18-1.36C18 2.52 15.5 1 12 1S6 2.52 6 4.64c0 .48.11.92.18 1.36H4C2.9 6 2 6.9 2 8v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm-8-3c1.96 0 3.22.83 3.22 1.64S13.96 6.28 12 6.28 8.78 5.45 8.78 4.64 10.04 3 12 3zm0 9c-2.21 0-4-1.79-4-4h8c0 2.21-1.79 4-4 4z"/></svg>
+    Solicitudes
+  </a>
+  <a href="{% url 'perfil_trabajador' %}">
+    <svg viewBox="0 0 24 24"><path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/></svg>
+    Perfil
+  </a>
+</nav>
+{% endblock %}
