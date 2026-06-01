@@ -1,8 +1,8 @@
-# 🟢 Chambazo - Plataforma de empleo local
+#  Chambazo - Plataforma de empleo local
 
 **"Encuentra trabajo rápido y cerca de ti"**
 
-## 📋 Páginas implementadas (basadas en el prototipo)
+## Páginas implementadas (basadas en el prototipo)
 
 | Página | URL | Descripción |
 |--------|-----|-------------|
@@ -22,7 +22,7 @@
 | Perfil contratista | `/contratista/perfil/` | Info y estadísticas |
 | Admin | `/admin/` | Panel de administración |
 
-## 🚀 Instalación y ejecución
+##  Instalación y ejecución
 
 ```bash
 # 1. Instalar dependencias
@@ -38,9 +38,8 @@ python manage.py migrate
 python manage.py runserver
 ```
 
-Luego abre: http://127.0.0.1:8000
 
-## 👤 Usuarios demo
+##  Usuarios demo
 
 | Usuario | Email | Contraseña | Rol |
 |---------|-------|------------|-----|
@@ -49,13 +48,13 @@ Luego abre: http://127.0.0.1:8000
 | Juan Pérez | juan@email.com | demo1234 | Contratista |
 | Admin | admin@chambazo.com | admin123 | Superusuario |
 
-## 🎨 Diseño
+##  Diseño
 
 - Colores: Verde `#2EAD5F` (trabajador) / Amarillo `#F5A623` (contratista)
 - Sin librerías externas (CSS puro, 100% fiel al prototipo)
 - Responsive y mobile-first
 
-## 📁 Estructura
+##  Estructura
 
 ```
 chambazo/
